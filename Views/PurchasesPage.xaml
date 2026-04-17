@@ -1,0 +1,156 @@
+<UserControl x:Class="ProductionManagementSystem.Views.PurchasesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Margin="0,0,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="2*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="Обновить" Width="110" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding Purchases}"
+                      SelectedItem="{Binding SelectedPurchase}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      Margin="0,0,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding PurchaseDate, StringFormat=d}" Width="120" />
+                    <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier.Name}" Width="*" />
+                    <DataGridTextColumn Header="Документ" Binding="{Binding DocumentNumber}" Width="150" />
+                    <DataGridTextColumn Header="Примечание" Binding="{Binding Notes}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="2" Text="Позиции выбранной поставки" Margin="0,0,0,10" />
+
+            <DataGrid Grid.Row="3"
+                      ItemsSource="{Binding SelectedPurchase.PurchaseItem}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Материал" Binding="{Binding Material.Name}" Width="*" />
+                    <DataGridTextColumn Header="Ед. изм." Binding="{Binding Material.MeasurementUnit.ShortName}" Width="120" />
+                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="120" />
+                    <DataGridTextColumn Header="Цена" Binding="{Binding UnitPrice}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="Новая поставка" Width="130" Margin="0,0,10,0" Command="{Binding NewPurchaseCommand}" />
+                <Button Content="Сохранить поставку" Width="160" Command="{Binding SavePurchaseCommand}" />
+            </StackPanel>
+
+            <Grid Grid.Row="1" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Поставщик" VerticalAlignment="Center" Margin="0,0,10,10" />
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding Suppliers}"
+                          SelectedValue="{Binding SelectedSupplierId}"
+                          SelectedValuePath="SupplierId"
+                          DisplayMemberPath="Name"
+                          Margin="0,0,10,10" />
+
+                <TextBlock Grid.Column="2" Text="Дата" VerticalAlignment="Center" Margin="0,0,10,10" />
+                <DatePicker Grid.Column="3" SelectedDate="{Binding PurchaseDate}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="1" Text="Документ" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DocumentNumber, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,10,0" />
+
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="Примечание" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Материал" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding Materials}"
+                          SelectedValue="{Binding SelectedMaterialId}"
+                          SelectedValuePath="MaterialId"
+                          DisplayMemberPath="Name"
+                          Margin="0,0,10,0" />
+
+                <TextBlock Grid.Column="2" Text="Кол-во" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox Grid.Column="3" Text="{Binding ItemQuantity}" Margin="0,0,10,0" />
+
+                <TextBlock Grid.Column="4" Text="Цена" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBox Grid.Column="5" Text="{Binding ItemUnitPrice}" Margin="0,0,10,0" />
+
+                <Button Grid.Column="6" Content="Добавить позицию" Command="{Binding AddItemCommand}" />
+            </Grid>
+
+            <DataGrid Grid.Row="3"
+                      ItemsSource="{Binding DraftItems}"
+                      SelectedItem="{Binding SelectedDraftItem}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      Margin="0,0,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Материал" Binding="{Binding MaterialName}" Width="*" />
+                    <DataGridTextColumn Header="Ед. изм." Binding="{Binding UnitName}" Width="110" />
+                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="120" />
+                    <DataGridTextColumn Header="Цена" Binding="{Binding UnitPrice}" Width="120" />
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal}" Width="120" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="140" />
+                </Grid.ColumnDefinitions>
+
+                <Button Content="Удалить позицию" Width="140" Command="{Binding RemoveItemCommand}" />
+                <TextBlock Grid.Column="2" Text="Итого" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" />
+                <TextBox Grid.Column="3" Text="{Binding DraftTotal, Mode=OneWay}" IsReadOnly="True" />
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

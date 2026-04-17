@@ -1,0 +1,86 @@
+<UserControl x:Class="ProductionManagementSystem.Views.StockAndCostPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="140" />
+            </Grid.ColumnDefinitions>
+
+            <Button Content="Обновить" Width="110" Command="{Binding RefreshCommand}" />
+
+            <TextBlock Grid.Column="2" Text="Заказ" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" />
+            <ComboBox Grid.Column="3"
+                      ItemsSource="{Binding Orders}"
+                      SelectedItem="{Binding SelectedOrder}"
+                      DisplayMemberPath="OrderNumber"
+                      Margin="0,0,10,0" />
+
+            <TextBlock Grid.Column="4" Text="Себестоимость" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" />
+            <TextBox Grid.Column="5" Text="{Binding SelectedOrderEstimatedCost}" IsReadOnly="True" />
+        </Grid>
+
+        <DataGrid Grid.Row="1"
+                  Grid.Column="0"
+                  ItemsSource="{Binding Materials}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="0,0,10,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Материал" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Ед. изм." Binding="{Binding MeasurementUnit.ShortName}" Width="100" />
+                <DataGridTextColumn Header="Мин. остаток" Binding="{Binding MinimumStockQuantity}" Width="120" />
+                <DataGridTextColumn Header="Текущий остаток" Binding="{Binding CurrentStockQuantity}" Width="140" />
+                <DataGridTextColumn Header="Последняя цена" Binding="{Binding LastPurchasePrice}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DataGrid Grid.Row="1"
+                  Grid.Column="1"
+                  ItemsSource="{Binding ProductCosts}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="120" />
+                <DataGridTextColumn Header="Продукция" Binding="{Binding ProductName}" Width="*" />
+                <DataGridTextColumn Header="Материальная себестоимость" Binding="{Binding EstimatedMaterialCostPerUnit}" Width="180" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DataGrid Grid.Row="2"
+                  Grid.ColumnSpan="2"
+                  ItemsSource="{Binding SelectedOrderMaterials}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Материал" Binding="{Binding MaterialName}" Width="*" />
+                <DataGridTextColumn Header="Ед. изм." Binding="{Binding UnitName}" Width="100" />
+                <DataGridTextColumn Header="На единицу" Binding="{Binding QuantityPerUnit}" Width="120" />
+                <DataGridTextColumn Header="Требуется" Binding="{Binding RequiredQuantity}" Width="120" />
+                <DataGridTextColumn Header="На складе" Binding="{Binding CurrentStockQuantity}" Width="120" />
+                <DataGridTextColumn Header="После запуска" Binding="{Binding StockAfterProduction}" Width="120" />
+                <DataGridTextColumn Header="Сумма" Binding="{Binding LineCost}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

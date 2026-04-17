@@ -1,0 +1,94 @@
+<UserControl x:Class="ProductionManagementSystem.Views.AssignmentsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Обновить" Width="110" Margin="0,0,10,0" Command="{Binding RefreshCommand}" />
+            <Button Content="Новое назначение" Width="150" Margin="0,0,10,0" Command="{Binding NewCommand}" />
+            <Button Content="Сохранить" Width="110" Margin="0,0,10,0" Command="{Binding SaveCommand}" />
+            <Button Content="Удалить" Width="110" Command="{Binding DeleteCommand}" />
+        </StackPanel>
+
+        <DataGrid Grid.Row="1"
+                  Grid.Column="0"
+                  ItemsSource="{Binding Assignments}"
+                  SelectedItem="{Binding SelectedAssignment}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="0,0,10,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Заказ" Binding="{Binding ProductionOrder.OrderNumber}" Width="130" />
+                <DataGridTextColumn Header="Продукция" Binding="{Binding ProductionOrder.Product.Name}" Width="*" />
+                <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FullName}" Width="*" />
+                <DataGridTextColumn Header="Оборудование" Binding="{Binding Equipment.Name}" Width="*" />
+                <DataGridTextColumn Header="С" Binding="{Binding AssignedFrom, StringFormat=d}" Width="100" />
+                <DataGridTextColumn Header="По" Binding="{Binding AssignedTo, StringFormat=d}" Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Производственный заказ" VerticalAlignment="Center" Margin="0,0,10,10" />
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding Orders}"
+                      SelectedValue="{Binding SelectedOrderId}"
+                      SelectedValuePath="ProductionOrderId"
+                      DisplayMemberPath="OrderNumber"
+                      Margin="0,0,10,10" />
+
+            <TextBlock Grid.Column="2" Text="Сотрудник" VerticalAlignment="Center" Margin="0,0,10,10" />
+            <ComboBox Grid.Column="3"
+                      ItemsSource="{Binding Employees}"
+                      SelectedValue="{Binding SelectedEmployeeId}"
+                      SelectedValuePath="EmployeeId"
+                      DisplayMemberPath="FullName"
+                      Margin="0,0,0,10" />
+
+            <TextBlock Grid.Row="1" Text="Оборудование" VerticalAlignment="Center" Margin="0,0,10,10" />
+            <ComboBox Grid.Row="1"
+                      Grid.Column="1"
+                      ItemsSource="{Binding EquipmentItems}"
+                      SelectedValue="{Binding SelectedEquipmentId}"
+                      SelectedValuePath="EquipmentId"
+                      DisplayMemberPath="Name"
+                      Margin="0,0,10,10" />
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Дата начала" VerticalAlignment="Center" Margin="0,0,10,10" />
+            <DatePicker Grid.Row="1" Grid.Column="3" SelectedDate="{Binding AssignedFrom}" Margin="0,0,0,10" />
+
+            <TextBlock Grid.Row="2" Text="Дата окончания" VerticalAlignment="Center" Margin="0,0,10,10" />
+            <DatePicker Grid.Row="2" Grid.Column="1" SelectedDate="{Binding AssignedTo}" Margin="0,0,10,10" />
+
+            <TextBlock Grid.Row="3" Text="Примечание" VerticalAlignment="Center" Margin="0,0,10,0" />
+            <TextBox Grid.Row="3"
+                     Grid.Column="1"
+                     Grid.ColumnSpan="3"
+                     Text="{Binding AssignmentNotes, UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,0,0,10" />
+        </Grid>
+    </Grid>
+</UserControl>
